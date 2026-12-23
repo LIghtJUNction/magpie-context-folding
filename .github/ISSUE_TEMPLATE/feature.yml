@@ -1,0 +1,50 @@
+name: Feature request
+description: Propose a focused improvement
+title: '[Feature] '
+body:
+- type: markdown
+  attributes:
+    value: Thank you for helping improve this project. Search existing issues first. Use a small public
+      or synthetic example. Remove credentials, private paths and personal information. Security-sensitive
+      reports should be sent through the repository's private security reporting channel if enabled, or
+      to a maintainer privately.
+- type: textarea
+  id: problem
+  attributes:
+    label: Use case / problem
+    description: Describe the actual problem and why it matters.
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: Proposed behavior
+    description: Describe what should happen or the desired outcome.
+  validations:
+    required: true
+- type: textarea
+  id: reproduction
+  attributes:
+    label: Alternatives and example
+    description: Include the context-size/token accounting contract, expected reversibility, local synthetic
+      conversation fixture and observed metrics. Preserve upstream cache semantics. Avoid real conversation
+      histories, tokens, paid benchmark calls, and speculative cost claims.
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: Version, commit, or environment
+    description: Version/commit and relevant environment, if known.
+- type: textarea
+  id: evidence
+  attributes:
+    label: Additional context
+    description: Redacted logs or test output. State observed facts and what remains unverified.
+- type: checkboxes
+  id: checklist
+  attributes:
+    label: Before submitting
+    options:
+    - label: I searched existing reports and removed secrets and private data.
+      required: true
