@@ -280,6 +280,12 @@ max_session_bytes = 67108864
 
 任何存档失败、容量不足、并发冲突或恢复入口不明确的情况都应保留原文。
 
+### 排查上游提示词缓存
+
+在相同模型、协议、上游路由和会话中，比较连续两次仅追加消息的请求。临时将 `[folding].observe_only = true` 设置在项目配置中：插件将原请求原样转发，同时保留响应 usage 统计。正常折叠会改写历史消息，首次启用会加入折叠说明，因而原有的缓存前缀可能改变。上游是否命中缓存仍由提供方决定。
+
+OpenAI Chat Completions 的 `usage.prompt_tokens_details.cached_tokens` 和 Responses 的 `usage.input_tokens_details.cached_tokens` 都可能缺失；明确返回 0 和没有返回该字段是不同情况。对照真实 usage 与折叠统计中记录到缓存字段的请求数（`responseCacheReadUsageRequests`）。反馈时可提供脱敏后的相邻两次请求结构、usage、模型和协议，勿发送密钥或原始私密提示词。
+
 ## 从 0.3.x 升级
 
 0.5.x 删除了自动模式、经济档位、`mark` 建组、预算注入和自动摘要。旧配置中的下列字段不会被悄悄映射：
